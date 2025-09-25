@@ -1,0 +1,1204 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>LaunchCorp | Start Your Business in Minutes</title>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --primary-gradient: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            --secondary-gradient: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+            --accent-gradient: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%);
+            --success-color: #10b981;
+            --warning-color: #f59e0b;
+            --dark-bg: #1a1b23;
+            --card-bg: #2d2e36;
+            --text-primary: #ffffff;
+            --text-secondary: #9ca3af;
+        }
+
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+            line-height: 1.6;
+            color: var(--text-primary);
+            background: var(--dark-bg);
+            overflow-x: hidden;
+        }
+
+        /* Header */
+        .header {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            background: rgba(26, 27, 35, 0.95);
+            backdrop-filter: blur(20px);
+            z-index: 1000;
+            padding: 1rem 0;
+            transition: all 0.3s ease;
+        }
+
+        .nav-container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 0 2rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-size: 2rem;
+            font-weight: 800;
+            background: var(--primary-gradient);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .nav-menu {
+            display: flex;
+            gap: 2rem;
+            list-style: none;
+        }
+
+        .nav-link {
+            color: var(--text-secondary);
+            text-decoration: none;
+            font-weight: 500;
+            transition: color 0.3s ease;
+        }
+
+        .nav-link:hover {
+            color: var(--text-primary);
+        }
+
+        .cta-btn {
+            background: var(--secondary-gradient);
+            color: white;
+            padding: 12px 24px;
+            border-radius: 50px;
+            text-decoration: none;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 15px rgba(245, 87, 108, 0.3);
+        }
+
+        .cta-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 25px rgba(245, 87, 108, 0.4);
+        }
+
+        /* Hero Section */
+        .hero {
+            min-height: 100vh;
+            background: var(--dark-bg);
+            display: flex;
+            align-items: center;
+            position: relative;
+            overflow: hidden;
+            padding-top: 100px;
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: radial-gradient(ellipse at center, rgba(102, 126, 234, 0.15) 0%, transparent 70%);
+        }
+
+        .hero-container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 0 2rem;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 4rem;
+            align-items: center;
+            z-index: 2;
+            position: relative;
+        }
+
+        .hero-content h1 {
+            font-size: 4rem;
+            font-weight: 900;
+            line-height: 1.1;
+            margin-bottom: 1.5rem;
+            background: linear-gradient(135deg, #ffffff 0%, #a855f7 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .hero-subtitle {
+            font-size: 1.3rem;
+            color: var(--text-secondary);
+            margin-bottom: 2rem;
+            line-height: 1.6;
+        }
+
+        .hero-cta {
+            display: flex;
+            gap: 1rem;
+            margin-bottom: 3rem;
+        }
+
+        .btn-primary {
+            background: var(--primary-gradient);
+            color: white;
+            padding: 18px 36px;
+            border: none;
+            border-radius: 50px;
+            font-size: 1.1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: 0 8px 25px rgba(102, 126, 234, 0.3);
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 12px 35px rgba(102, 126, 234, 0.4);
+        }
+
+        .btn-secondary {
+            background: transparent;
+            color: var(--text-primary);
+            padding: 18px 36px;
+            border: 2px solid rgba(255, 255, 255, 0.2);
+            border-radius: 50px;
+            font-size: 1.1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .btn-secondary:hover {
+            border-color: rgba(255, 255, 255, 0.4);
+            background: rgba(255, 255, 255, 0.05);
+        }
+
+        .hero-stats {
+            display: flex;
+            gap: 3rem;
+        }
+
+        .stat {
+            text-align: center;
+        }
+
+        .stat-number {
+            font-size: 2.5rem;
+            font-weight: 800;
+            background: var(--accent-gradient);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .stat-label {
+            font-size: 0.9rem;
+            color: var(--text-secondary);
+            margin-top: 0.5rem;
+        }
+
+        .hero-visual {
+            position: relative;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .dashboard-mockup {
+            width: 100%;
+            max-width: 600px;
+            background: var(--card-bg);
+            border-radius: 20px;
+            padding: 2rem;
+            box-shadow: 0 25px 50px rgba(0, 0, 0, 0.3);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .mockup-header {
+            display: flex;
+            gap: 0.5rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .dot {
+            width: 12px;
+            height: 12px;
+            border-radius: 50%;
+        }
+
+        .dot.red { background: #ff5f57; }
+        .dot.yellow { background: #ffbd2e; }
+        .dot.green { background: #28ca42; }
+
+        .form-mockup {
+            background: rgba(255, 255, 255, 0.05);
+            border-radius: 15px;
+            padding: 1.5rem;
+        }
+
+        .input-mockup {
+            background: rgba(255, 255, 255, 0.1);
+            height: 50px;
+            border-radius: 10px;
+            margin-bottom: 1rem;
+            display: flex;
+            align-items: center;
+            padding: 0 1rem;
+            color: var(--text-secondary);
+        }
+
+        .progress-bar {
+            background: rgba(255, 255, 255, 0.1);
+            height: 8px;
+            border-radius: 4px;
+            margin: 1rem 0;
+            overflow: hidden;
+        }
+
+        .progress-fill {
+            background: var(--accent-gradient);
+            height: 100%;
+            width: 75%;
+            border-radius: 4px;
+            animation: progressFill 3s ease-in-out infinite;
+        }
+
+        @keyframes progressFill {
+            0%, 100% { width: 75%; }
+            50% { width: 90%; }
+        }
+
+        /* Pricing Section */
+        .pricing {
+            padding: 8rem 0;
+            background: linear-gradient(180deg, var(--dark-bg) 0%, #1f2937 100%);
+        }
+
+        .section-container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 0 2rem;
+        }
+
+        .section-header {
+            text-align: center;
+            margin-bottom: 4rem;
+        }
+
+        .section-title {
+            font-size: 3rem;
+            font-weight: 800;
+            margin-bottom: 1rem;
+            background: linear-gradient(135deg, #ffffff 0%, #a855f7 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .section-subtitle {
+            font-size: 1.2rem;
+            color: var(--text-secondary);
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        .pricing-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 2rem;
+            margin-top: 3rem;
+        }
+
+        .pricing-card {
+            background: var(--card-bg);
+            border-radius: 20px;
+            padding: 2.5rem;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .pricing-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 30px 60px rgba(0, 0, 0, 0.3);
+            border-color: rgba(102, 126, 234, 0.5);
+        }
+
+        .pricing-card.popular {
+            border: 2px solid;
+            border-image: var(--primary-gradient) 1;
+        }
+
+        .popular-badge {
+            position: absolute;
+            top: -1px;
+            left: 50%;
+            transform: translateX(-50%);
+            background: var(--secondary-gradient);
+            color: white;
+            padding: 8px 24px;
+            border-radius: 0 0 15px 15px;
+            font-size: 0.9rem;
+            font-weight: 600;
+        }
+
+        .plan-name {
+            font-size: 1.5rem;
+            font-weight: 700;
+            margin-bottom: 0.5rem;
+        }
+
+        .plan-price {
+            font-size: 3rem;
+            font-weight: 800;
+            background: var(--accent-gradient);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            margin-bottom: 0.5rem;
+        }
+
+        .plan-billing {
+            color: var(--text-secondary);
+            margin-bottom: 2rem;
+        }
+
+        .plan-features {
+            list-style: none;
+            margin-bottom: 2rem;
+        }
+
+        .plan-features li {
+            padding: 0.5rem 0;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .check-icon {
+            color: var(--success-color);
+            font-size: 1.1rem;
+        }
+
+        .plan-btn {
+            width: 100%;
+            background: var(--primary-gradient);
+            color: white;
+            padding: 15px;
+            border: none;
+            border-radius: 50px;
+            font-size: 1.1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .plan-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 25px rgba(102, 126, 234, 0.4);
+        }
+
+        /* Features Section */
+        .features {
+            padding: 8rem 0;
+            background: var(--dark-bg);
+        }
+
+        .features-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 3rem;
+            margin-top: 4rem;
+        }
+
+        .feature-card {
+            background: var(--card-bg);
+            padding: 2.5rem;
+            border-radius: 20px;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            transition: all 0.3s ease;
+            text-align: center;
+        }
+
+        .feature-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.2);
+        }
+
+        .feature-icon {
+            width: 80px;
+            height: 80px;
+            background: var(--primary-gradient);
+            border-radius: 20px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 1.5rem;
+            font-size: 2rem;
+            color: white;
+        }
+
+        .feature-title {
+            font-size: 1.5rem;
+            font-weight: 700;
+            margin-bottom: 1rem;
+        }
+
+        .feature-description {
+            color: var(--text-secondary);
+            line-height: 1.6;
+        }
+
+        /* API Integration Section */
+        .integrations {
+            padding: 8rem 0;
+            background: linear-gradient(180deg, var(--dark-bg) 0%, #1f2937 100%);
+        }
+
+        .integration-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 2rem;
+            margin-top: 3rem;
+        }
+
+        .integration-card {
+            background: var(--card-bg);
+            padding: 2rem;
+            border-radius: 15px;
+            text-align: center;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            transition: all 0.3s ease;
+        }
+
+        .integration-card:hover {
+            transform: translateY(-5px);
+            border-color: rgba(102, 126, 234, 0.5);
+        }
+
+        .integration-logo {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+        }
+
+        .integration-name {
+            font-weight: 600;
+            margin-bottom: 0.5rem;
+        }
+
+        .integration-desc {
+            font-size: 0.9rem;
+            color: var(--text-secondary);
+        }
+
+        /* Footer */
+        .footer {
+            background: #111827;
+            padding: 4rem 0 2rem;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .footer-content {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 0 2rem;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 3rem;
+        }
+
+        .footer-section h3 {
+            font-size: 1.2rem;
+            font-weight: 700;
+            margin-bottom: 1rem;
+            background: var(--primary-gradient);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .footer-links {
+            list-style: none;
+        }
+
+        .footer-links li {
+            margin-bottom: 0.5rem;
+        }
+
+        .footer-links a {
+            color: var(--text-secondary);
+            text-decoration: none;
+            transition: color 0.3s ease;
+        }
+
+        .footer-links a:hover {
+            color: var(--text-primary);
+        }
+
+        .footer-bottom {
+            text-align: center;
+            margin-top: 3rem;
+            padding-top: 2rem;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            color: var(--text-secondary);
+        }
+
+        /* Mobile Responsiveness */
+        @media (max-width: 768px) {
+            .nav-menu {
+                display: none;
+            }
+            
+            .hero-container {
+                grid-template-columns: 1fr;
+                text-align: center;
+            }
+            
+            .hero-content h1 {
+                font-size: 2.5rem;
+            }
+            
+            .hero-cta {
+                flex-direction: column;
+                align-items: center;
+            }
+            
+            .hero-stats {
+                justify-content: center;
+                gap: 2rem;
+            }
+            
+            .section-title {
+                font-size: 2rem;
+            }
+            
+            .pricing-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        /* Animations */
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .fade-in-up {
+            animation: fadeInUp 0.6s ease-out;
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header class="header">
+        <nav class="nav-container">
+            <div class="logo">LaunchCorp</div>
+            <ul class="nav-menu">
+                <li><a href="#pricing" class="nav-link">Pricing</a></li>
+                <li><a href="#features" class="nav-link">Features</a></li>
+                <li><a href="#integrations" class="nav-link">Integrations</a></li>
+                <li><a href="#support" class="nav-link">Support</a></li>
+            </ul>
+            <a href="#start" class="cta-btn">Get Started</a>
+        </nav>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="hero-container">
+            <div class="hero-content fade-in-up">
+                <h1>Launch Your Business in Minutes</h1>
+                <p class="hero-subtitle">
+                    Skip the paperwork headaches. Our automated platform handles LLC formation, 
+                    EIN registration, and compliance while you focus on building your dream business.
+                </p>
+                <div class="hero-cta">
+                    <button class="btn-primary" onclick="startFormation()">
+                        <i class="fas fa-rocket"></i> Start My LLC
+                    </button>
+                    <button class="btn-secondary" onclick="showDemo()">
+                        <i class="fas fa-play"></i> Watch Demo
+                    </button>
+                </div>
+                <div class="hero-stats">
+                    <div class="stat">
+                        <div class="stat-number">50K+</div>
+                        <div class="stat-label">Businesses Launched</div>
+                    </div>
+                    <div class="stat">
+                        <div class="stat-number">15min</div>
+                        <div class="stat-label">Average Setup Time</div>
+                    </div>
+                    <div class="stat">
+                        <div class="stat-number">4.9★</div>
+                        <div class="stat-label">Customer Rating</div>
+                    </div>
+                </div>
+            </div>
+            <div class="hero-visual">
+                <div class="dashboard-mockup">
+                    <div class="mockup-header">
+                        <div class="dot red"></div>
+                        <div class="dot yellow"></div>
+                        <div class="dot green"></div>
+                    </div>
+                    <div class="form-mockup">
+                        <div class="input-mockup">Business Name: TechFlow Solutions LLC</div>
+                        <div class="input-mockup">State: Delaware</div>
+                        <div class="input-mockup">Business Type: Technology Services</div>
+                        <div class="progress-bar">
+                            <div class="progress-fill"></div>
+                        </div>
+                        <p style="color: var(--success-color); font-size: 0.9rem;">✓ Formation documents ready for filing</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Pricing Section -->
+    <section class="pricing" id="pricing">
+        <div class="section-container">
+            <div class="section-header fade-in-up">
+                <h2 class="section-title">Simple, Transparent Pricing</h2>
+                <p class="section-subtitle">
+                    Choose the package that fits your business needs. All packages include lifetime support and no hidden fees.
+                </p>
+            </div>
+            <div class="pricing-grid">
+                <div class="pricing-card fade-in-up">
+                    <h3 class="plan-name">Starter</h3>
+                    <div class="plan-price">$0</div>
+                    <p class="plan-billing">+ State Filing Fee</p>
+                    <ul class="plan-features">
+                        <li><i class="fas fa-check check-icon"></i> LLC Formation Documents</li>
+                        <li><i class="fas fa-check check-icon"></i> State Filing Service</li>
+                        <li><i class="fas fa-check check-icon"></i> Free Registered Agent (1 Year)</li>
+                        <li><i class="fas fa-check check-icon"></i> Email Support</li>
+                        <li><i class="fas fa-check check-icon"></i> Mobile Dashboard Access</li>
+                    </ul>
+                    <button class="plan-btn" onclick="selectPlan('starter')">Choose Starter</button>
+                </div>
+                
+                <div class="pricing-card popular fade-in-up">
+                    <div class="popular-badge">Most Popular</div>
+                    <h3 class="plan-name">Professional</h3>
+                    <div class="plan-price">$199</div>
+                    <p class="plan-billing">+ State Filing Fee</p>
+                    <ul class="plan-features">
+                        <li><i class="fas fa-check check-icon"></i> Everything in Starter</li>
+                        <li><i class="fas fa-check check-icon"></i> EIN Tax ID Number</li>
+                        <li><i class="fas fa-check check-icon"></i> Operating Agreement Template</li>
+                        <li><i class="fas fa-check check-icon"></i> Business Email Setup</li>
+                        <li><i class="fas fa-check check-icon"></i> Domain Name Registration</li>
+                        <li><i class="fas fa-check check-icon"></i> Priority Support</li>
+                    </ul>
+                    <button class="plan-btn" onclick="selectPlan('professional')">Choose Professional</button>
+                </div>
+                
+                <div class="pricing-card fade-in-up">
+                    <h3 class="plan-name">Enterprise</h3>
+                    <div class="plan-price">$299</div>
+                    <p class="plan-billing">+ State Filing Fee</p>
+                    <ul class="plan-features">
+                        <li><i class="fas fa-check check-icon"></i> Everything in Professional</li>
+                        <li><i class="fas fa-check check-icon"></i> Expedited State Filing</li>
+                        <li><i class="fas fa-check check-icon"></i> Business Phone Number</li>
+                        <li><i class="fas fa-check check-icon"></i> Contract Templates Library</li>
+                        <li><i class="fas fa-check check-icon"></i> Banking Setup Assistance</li>
+                        <li><i class="fas fa-check check-icon"></i> Dedicated Account Manager</li>
+                    </ul>
+                    <button class="plan-btn" onclick="selectPlan('enterprise')">Choose Enterprise</button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Features Section -->
+    <section class="features" id="features">
+        <div class="section-container">
+            <div class="section-header fade-in-up">
+                <h2 class="section-title">Everything You Need to Succeed</h2>
+                <p class="section-subtitle">
+                    Our comprehensive platform provides all the tools and services to launch and manage your business effectively.
+                </p>
+            </div>
+            <div class="features-grid">
+                <div class="feature-card fade-in-up">
+                    <div class="feature-icon">
+                        <i class="fas fa-robot"></i>
+                    </div>
+                    <h3 class="feature-title">Automated Filing</h3>
+                    <p class="feature-description">
+                        Get help from real business formation experts via chat, phone, or email whenever you need assistance.
+                    </p>
+                </div>
+                
+                <div class="feature-card fade-in-up">
+                    <div class="feature-icon">
+                        <i class="fas fa-lock"></i>
+                    </div>
+                    <h3 class="feature-title">Bank-Grade Security</h3>
+                    <p class="feature-description">
+                        Your sensitive business information is protected with enterprise-level encryption and security protocols.
+                    </p>
+                </div>
+                
+                <div class="feature-card fade-in-up">
+                    <div class="feature-icon">
+                        <i class="fas fa-sync"></i>
+                    </div>
+                    <h3 class="feature-title">API Integrations</h3>
+                    <p class="feature-description">
+                        Connect with popular business tools like QuickBooks, Stripe, and banking platforms for seamless operations.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- API Integration Section -->
+    <section class="integrations" id="integrations">
+        <div class="section-container">
+            <div class="section-header fade-in-up">
+                <h2 class="section-title">Powerful Integrations</h2>
+                <p class="section-subtitle">
+                    Connect your business with the tools you already use. Our open API makes integration simple and secure.
+                </p>
+            </div>
+            <div class="integration-grid">
+                <div class="integration-card fade-in-up">
+                    <div class="integration-logo">🔗</div>
+                    <h4 class="integration-name">Stripe</h4>
+                    <p class="integration-desc">Payment processing and financial management</p>
+                </div>
+                
+                <div class="integration-card fade-in-up">
+                    <div class="integration-logo">📊</div>
+                    <h4 class="integration-name">QuickBooks</h4>
+                    <p class="integration-desc">Accounting and bookkeeping automation</p>
+                </div>
+                
+                <div class="integration-card fade-in-up">
+                    <div class="integration-logo">🏦</div>
+                    <h4 class="integration-name">Banking APIs</h4>
+                    <p class="integration-desc">Direct bank account setup and management</p>
+                </div>
+                
+                <div class="integration-card fade-in-up">
+                    <div class="integration-logo">📧</div>
+                    <h4 class="integration-name">Email Services</h4>
+                    <p class="integration-desc">Automated business email setup</p>
+                </div>
+                
+                <div class="integration-card fade-in-up">
+                    <div class="integration-logo">🔐</div>
+                    <h4 class="integration-name">DocuSign</h4>
+                    <p class="integration-desc">Digital document signing and contracts</p>
+                </div>
+                
+                <div class="integration-card fade-in-up">
+                    <div class="integration-logo">☁️</div>
+                    <h4 class="integration-name">Cloud Storage</h4>
+                    <p class="integration-desc">Secure document storage and backup</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="footer-content">
+            <div class="footer-section">
+                <h3>Services</h3>
+                <ul class="footer-links">
+                    <li><a href="#llc-formation">LLC Formation</a></li>
+                    <li><a href="#corporation">Corporation Setup</a></li>
+                    <li><a href="#ein">EIN Registration</a></li>
+                    <li><a href="#registered-agent">Registered Agent</a></li>
+                    <li><a href="#compliance">Compliance Services</a></li>
+                </ul>
+            </div>
+            
+            <div class="footer-section">
+                <h3>Resources</h3>
+                <ul class="footer-links">
+                    <li><a href="#blog">Business Blog</a></li>
+                    <li><a href="#guides">Formation Guides</a></li>
+                    <li><a href="#templates">Legal Templates</a></li>
+                    <li><a href="#calculator">Cost Calculator</a></li>
+                    <li><a href="#api-docs">API Documentation</a></li>
+                </ul>
+            </div>
+            
+            <div class="footer-section">
+                <h3>Support</h3>
+                <ul class="footer-links">
+                    <li><a href="#help-center">Help Center</a></li>
+                    <li><a href="#contact">Contact Us</a></li>
+                    <li><a href="#live-chat">Live Chat</a></li>
+                    <li><a href="#phone">Phone Support</a></li>
+                    <li><a href="#status">System Status</a></li>
+                </ul>
+            </div>
+            
+            <div class="footer-section">
+                <h3>Company</h3>
+                <ul class="footer-links">
+                    <li><a href="#about">About Us</a></li>
+                    <li><a href="#careers">Careers</a></li>
+                    <li><a href="#press">Press Kit</a></li>
+                    <li><a href="#partners">Partners</a></li>
+                    <li><a href="#affiliate">Affiliate Program</a></li>
+                </ul>
+            </div>
+        </div>
+        
+        <div class="footer-bottom">
+            <p>&copy; 2024 LaunchCorp. All rights reserved. | <a href="#privacy">Privacy Policy</a> | <a href="#terms">Terms of Service</a></p>
+        </div>
+    </footer>
+
+    <script>
+        // Smooth scrolling for navigation links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({
+                        behavior: 'smooth',
+                        block: 'start'
+                    });
+                }
+            });
+        });
+
+        // Header scroll effect
+        window.addEventListener('scroll', () => {
+            const header = document.querySelector('.header');
+            if (window.scrollY > 100) {
+                header.style.background = 'rgba(26, 27, 35, 0.98)';
+            } else {
+                header.style.background = 'rgba(26, 27, 35, 0.95)';
+            }
+        });
+
+        // Intersection Observer for animations
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: '0px 0px -50px 0px'
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('fade-in-up');
+                }
+            });
+        }, observerOptions);
+
+        // Observe all elements that should animate
+        document.querySelectorAll('.pricing-card, .feature-card, .integration-card').forEach(el => {
+            observer.observe(el);
+        });
+
+        // Plan selection function
+        function selectPlan(planType) {
+            console.log(`Selected plan: ${planType}`);
+            
+            // Here you would integrate with your backend API
+            const planData = {
+                plan: planType,
+                timestamp: new Date().toISOString(),
+                source: 'landing_page'
+            };
+            
+            // Example API call (replace with your actual endpoint)
+            // fetch('/api/select-plan', {
+            //     method: 'POST',
+            //     headers: {
+            //         'Content-Type': 'application/json',
+            //     },
+            //     body: JSON.stringify(planData)
+            // });
+            
+            // For demo purposes, show alert
+            alert(`Starting ${planType} plan setup! This would redirect to the formation process.`);
+            
+            // In production, redirect to signup/formation flow
+            // window.location.href = `/signup?plan=${planType}`;
+        }
+
+        // Start formation function
+        function startFormation() {
+            console.log('Starting business formation');
+            
+            // Track user interaction
+            const formationData = {
+                action: 'start_formation',
+                source: 'hero_cta',
+                timestamp: new Date().toISOString()
+            };
+            
+            // Example analytics tracking
+            // gtag('event', 'conversion', formationData);
+            
+            alert('Starting your business formation! This would redirect to our step-by-step wizard.');
+            
+            // In production, redirect to formation wizard
+            // window.location.href = '/start-formation';
+        }
+
+        // Show demo function
+        function showDemo() {
+            console.log('Showing product demo');
+            
+            // Track demo request
+            const demoData = {
+                action: 'demo_request',
+                source: 'hero_cta',
+                timestamp: new Date().toISOString()
+            };
+            
+            alert('Demo feature coming soon! For now, explore our pricing and features below.');
+            
+            // Scroll to features section
+            document.querySelector('#features').scrollIntoView({
+                behavior: 'smooth'
+            });
+        }
+
+        // Form validation and API integration functions
+        function validateBusinessName(name) {
+            // Basic validation - in production, this would check state databases
+            return name.length >= 3 && /^[a-zA-Z0-9\s]+$/.test(name);
+        }
+
+        function checkNameAvailability(name, state) {
+            // This would integrate with state business registration APIs
+            return new Promise((resolve, reject) => {
+                setTimeout(() => {
+                    // Simulate API call
+                    const available = Math.random() > 0.3; // 70% chance of availability
+                    resolve({
+                        available,
+                        name,
+                        state,
+                        alternatives: available ? [] : [`${name} LLC`, `${name} Solutions`, `${name} Group`]
+                    });
+                }, 1500);
+            });
+        }
+
+        // State filing API integration example
+        function submitStateFilingAPI(businessData) {
+            // This would integrate with state-specific APIs
+            const filingEndpoints = {
+                'DE': 'https://corp.delaware.gov/api/filings',
+                'CA': 'https://businesssearch.sos.ca.gov/api/filings',
+                'NY': 'https://www.dos.ny.gov/corps/api/filings',
+                // Add more states as needed
+            };
+            
+            const endpoint = filingEndpoints[businessData.state];
+            
+            return fetch(endpoint, {
+                method: 'POST',
+                headers: {
+                    'Content-Type': 'application/json',
+                    'Authorization': `Bearer ${process.env.STATE_API_KEY}`
+                },
+                body: JSON.stringify({
+                    business_name: businessData.name,
+                    business_type: 'LLC',
+                    registered_agent: businessData.registeredAgent,
+                    business_address: businessData.address,
+                    members: businessData.members
+                })
+            });
+        }
+
+        // EIN registration with IRS API
+        function requestEIN(businessData) {
+            // This would integrate with IRS Business Services Online
+            return fetch('/api/irs/ein-request', {
+                method: 'POST',
+                headers: {
+                    'Content-Type': 'application/json',
+                },
+                body: JSON.stringify({
+                    legal_name: businessData.legalName,
+                    trade_name: businessData.tradeName,
+                    business_address: businessData.address,
+                    responsible_party: businessData.responsibleParty,
+                    business_type: 'LLC'
+                })
+            });
+        }
+
+        // Banking API integration for business account setup
+        function setupBusinessBanking(businessData) {
+            // Example integration with banking partner APIs
+            const bankingPartners = {
+                'chase': 'https://api.chase.com/business-accounts',
+                'wells_fargo': 'https://api.wellsfargo.com/commercial/accounts',
+                'bank_of_america': 'https://api.bankofamerica.com/business-banking'
+            };
+            
+            return fetch(bankingPartners.chase, {
+                method: 'POST',
+                headers: {
+                    'Content-Type': 'application/json',
+                    'Authorization': `Bearer ${process.env.BANKING_API_KEY}`
+                },
+                body: JSON.stringify({
+                    business_name: businessData.legalName,
+                    ein: businessData.ein,
+                    business_type: 'LLC',
+                    account_type: 'business_checking'
+                })
+            });
+        }
+
+        // GitHub integration for storing business documents
+        function storeDocumentsGitHub(businessData, documents) {
+            const repoName = `business-docs-${businessData.name.toLowerCase().replace(/\s+/g, '-')}`;
+            
+            return fetch('https://api.github.com/user/repos', {
+                method: 'POST',
+                headers: {
+                    'Authorization': `token ${process.env.GITHUB_TOKEN}`,
+                    'Content-Type': 'application/json'
+                },
+                body: JSON.stringify({
+                    name: repoName,
+                    description: `Business documents for ${businessData.name}`,
+                    private: true
+                })
+            });
+        }
+
+        // Google Drive integration for document storage
+        function uploadToGoogleDrive(file, businessName) {
+            return gapi.client.drive.files.create({
+                name: `${businessName}-${file.name}`,
+                parents: [process.env.BUSINESS_DOCS_FOLDER_ID],
+                uploadType: 'media',
+                fields: 'id,name,webViewLink'
+            });
+        }
+
+        // Real-time status updates
+        function trackFormationStatus(businessId) {
+            const eventSource = new EventSource(`/api/formation-status/${businessId}`);
+            
+            eventSource.onmessage = function(event) {
+                const status = JSON.parse(event.data);
+                updateProgressBar(status.step, status.total);
+                showStatusMessage(status.message);
+            };
+            
+            eventSource.onerror = function(event) {
+                console.error('Formation status tracking error:', event);
+                eventSource.close();
+            };
+        }
+
+        function updateProgressBar(currentStep, totalSteps) {
+            const progress = (currentStep / totalSteps) * 100;
+            const progressBar = document.querySelector('.progress-fill');
+            if (progressBar) {
+                progressBar.style.width = `${progress}%`;
+            }
+        }
+
+        function showStatusMessage(message) {
+            // Show status updates to user
+            console.log('Formation status:', message);
+        }
+
+        // Load external APIs (in production, load these securely)
+        function loadExternalAPIs() {
+            // Google APIs
+            const googleScript = document.createElement('script');
+            googleScript.src = 'https://apis.google.com/js/api.js';
+            googleScript.onload = () => {
+                gapi.load('client:auth2', initGoogleAPI);
+            };
+            document.head.appendChild(googleScript);
+        }
+
+        function initGoogleAPI() {
+            gapi.client.init({
+                apiKey: process.env.GOOGLE_API_KEY,
+                clientId: process.env.GOOGLE_CLIENT_ID,
+                discoveryDocs: ['https://www.googleapis.com/discovery/v1/apis/drive/v3/rest'],
+                scope: 'https://www.googleapis.com/auth/drive.file'
+            });
+        }
+
+        // Initialize when page loads
+        document.addEventListener('DOMContentLoaded', () => {
+            console.log('LaunchCorp platform loaded successfully');
+            
+            // In production, uncomment to load external APIs
+            // loadExternalAPIs();
+            
+            // Initialize tracking
+            console.log('Analytics and tracking initialized');
+        });
+    </script>
+</body>
+</html>
+                        Smart automation handles all paperwork and state filings. Just answer a few questions and we'll take care of the rest.
+                    </p>
+                </div>
+                
+                <div class="feature-card fade-in-up">
+                    <div class="feature-icon">
+                        <i class="fas fa-shield-alt"></i>
+                    </div>
+                    <h3 class="feature-title">Compliance Monitoring</h3>
+                    <p class="feature-description">
+                        Stay compliant with automated alerts for annual reports, tax deadlines, and regulatory requirements.
+                    </p>
+                </div>
+                
+                <div class="feature-card fade-in-up">
+                    <div class="feature-icon">
+                        <i class="fas fa-chart-line"></i>
+                    </div>
+                    <h3 class="feature-title">Business Dashboard</h3>
+                    <p class="feature-description">
+                        Track your business health with real-time analytics, document storage, and performance insights.
+                    </p>
+                </div>
+                
+                <div class="feature-card fade-in-up">
+                    <div class="feature-icon">
+                        <i class="fas fa-users"></i>
+                    </div>
+                    <h3 class="feature-title">Expert Support</h3>
+                    <p class="feature-description">
